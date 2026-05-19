@@ -7,7 +7,6 @@
  *   - true (producción): doble condición acelerómetro + giroscopio dentro de
  *     una ventana de tiempo. Mucho menos sensible, evita falsos positivos.
  *
- * Cambia esta flag a mano cuando hagas un build de producción.
  */
 export const MODO_GYRO_HABILITADO = false;
 
