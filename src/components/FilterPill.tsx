@@ -1,7 +1,5 @@
 /**
- * FilterPill.tsx - Boton de filtro en forma de pastilla.
- * Se usa en el historial para filtrar entradas por tipo de urgencia.
- * Muestra un punto de color opcional y cambia su apariencia cuando esta activo.
+ * Componente de pastilla de filtro que permite filtrar elementos de forma visual.
  */
 import React, { useMemo } from 'react';
 import { TouchableOpacity, View, Text, StyleSheet } from 'react-native';
@@ -15,8 +13,7 @@ interface FilterPillProps {
 }
 
 /**
- * Renderiza un filtro en forma de pastilla con estado activo/inactivo.
- * Incluye un punto de color opcional para identificar visualmente la categoria.
+ * Renderiza un botón de filtro interactivo con un indicador de color opcional.
  */
 export default function FilterPill({ label, active, dotColor, onPress }: FilterPillProps) {
   const { colors, isDark } = useTheme();

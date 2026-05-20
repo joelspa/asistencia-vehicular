@@ -21,6 +21,9 @@ const ThemeContext = createContext<ThemeContextValue>({
 
 const STORAGE_KEY = '@mecanicaya_theme';
 
+/**
+ * Proveedor del contexto del tema visual que gestiona las preferencias claro/oscuro/automático.
+ */
 export function ThemeProvider({ children }: { children: React.ReactNode }) {
   const systemScheme = useColorScheme();
   const [preference, setPreferenceState] = useState<ThemePreference>('auto');
@@ -48,5 +51,12 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
   return <ThemeContext.Provider value={value}>{children}</ThemeContext.Provider>;
 }
 
+/**
+ * Hook para acceder a la configuración del tema actual y sus utilidades.
+ */
 export const useTheme = () => useContext(ThemeContext);
+
+/**
+ * Hook simplificado para acceder a la paleta de colores activa.
+ */
 export const useColors = () => useContext(ThemeContext).colors;

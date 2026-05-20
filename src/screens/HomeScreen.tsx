@@ -25,6 +25,9 @@ const QUICK_SYMPTOMS = [
   { id: '6', label: 'Frenos blandos', Icon: Gauge    },
 ];
 
+/**
+ * Retorna un saludo cordial según la hora actual del día.
+ */
 function getSaludo() {
   const h = new Date().getHours();
   if (h < 12) return 'Buenos días';
@@ -32,6 +35,9 @@ function getSaludo() {
   return 'Buenas noches';
 }
 
+/**
+ * Pantalla principal de diagnóstico que permite al usuario describir los síntomas de su vehículo y analizarlos con IA.
+ */
 export default function HomeScreen() {
   const { colors, isDark } = useTheme();
   const navigation = useNavigation<NativeStackNavigationProp<RootStackParamList>>();

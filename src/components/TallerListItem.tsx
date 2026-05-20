@@ -1,6 +1,5 @@
 /**
- * TallerListItem — fila del listado de talleres en el bottom sheet del mapa.
- * Muestra ícono de categoría, nombre, distancia, badge de especialidad y botón "Ir".
+ * Componente que representa un elemento en la lista de talleres cercanos.
  */
 import React, { useMemo } from 'react';
 import { View, Text, TouchableOpacity, StyleSheet } from 'react-native';

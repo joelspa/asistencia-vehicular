@@ -1,6 +1,5 @@
 /**
- * HeroUrgency — cabecera saturada del resultado de diagnóstico.
- * Muestra back, savedBadge, ícono según nivel, label/hint, y 3 mini-stats.
+ * Componente de cabecera que muestra el resumen visual del nivel de urgencia de un diagnóstico y sus estadísticas clave.
  */
 import React, { useMemo } from 'react';
 import { View, Text, TouchableOpacity, StyleSheet } from 'react-native';

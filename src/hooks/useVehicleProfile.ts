@@ -1,11 +1,5 @@
 /**
- * useVehicleProfile.ts - Hook para manejar el perfil del vehículo.
- * Principio: Lógica de lectura/escritura del perfil en un único lugar.
- * 
- * Responsabilidades:
- * - Cargar perfil al montar el componente
- * - Guardar cambios de perfil
- * - Reportar estado de carga
+ * Hook para gestionar la lectura y escritura del perfil del vehículo del usuario.
  */
 
 import { useEffect, useState, useCallback } from 'react';
@@ -18,8 +12,7 @@ import {
 } from '../services/storage';
 
 /**
- * Hook para manejar el perfil del vehículo del usuario.
- * Retorna el perfil actual y funciones para actualizarlo.
+ * Hook para gestionar el perfil del vehículo del usuario.
  */
 export function useVehicleProfile() {
     const [perfil, setPerfil] = useState<PerfilVehiculo | null>(null);
@@ -59,8 +52,7 @@ export function useVehicleProfile() {
     }, []);
 
     /**
-     * Retorna una representación en string del perfil.
-     * Ej: "Toyota Corolla 2019"
+     * Retorna una representación en texto legible del perfil del vehículo.
      */
     const perfilLabel = useCallback((): string => {
         if (!perfil || perfil.marca === UNDEFINED_FIELD) {

@@ -15,10 +15,6 @@ const BACKEND_PORT = 3001;
  * Todas las variantes tienen formato "192.168.x.x:PORT".
  * Se extrae solo la IP y se reemplaza el puerto por el del backend.
  */
-/**
- * Forma de `Constants` que nos interesa, declarada localmente para no depender
- * de los tipos cambiantes de `expo-constants` entre SDKs.
- */
 interface ExpoConstantsShape {
   expoGoConfig?: { debuggerHost?: string };
   expoConfig?: { hostUri?: string; extra?: { apiBaseUrl?: string } };

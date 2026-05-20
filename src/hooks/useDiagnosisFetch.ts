@@ -11,6 +11,9 @@ export interface DiagnosisFetchState {
   diagnostico: DiagnosticoResponse | null;
 }
 
+/**
+ * Hook para gestionar el estado y la realización de peticiones de diagnóstico del vehículo.
+ */
 export function useDiagnosisFetch() {
   const [state, setState] = useState<DiagnosisFetchState>({
     loading: false,

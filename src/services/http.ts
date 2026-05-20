@@ -1,7 +1,5 @@
 /**
- * fetchWithTimeout — wrapper sobre `fetch` que rechaza con Error('Request timeout')
- * si el server no responde en `ms` milisegundos. Usar para todos los endpoints
- * donde un timeout colgado dejaría la UI bloqueada.
+ * Realiza una petición HTTP con un tiempo límite de espera (timeout) configurable.
  */
 import { API_CONFIG } from '../constants/api';
 

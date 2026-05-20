@@ -1,7 +1,5 @@
 /**
- * storage.ts - Servicio de almacenamiento local con AsyncStorage.
- * Toda la informacion se persiste unicamente en el dispositivo del usuario,
- * priorizando la privacidad al no enviar datos a servidores externos.
+ * Servicio de almacenamiento local utilizando AsyncStorage.
  */
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { DiagnosticoResponse } from '../types/apiTypes';
@@ -51,8 +49,7 @@ const PERFIL_DEFAULT: PerfilVehiculo = {
 };
 
 /**
- * Guarda un diagnostico en el historial local del dispositivo.
- * Genera un ID unico basado en una marca temporal y agrega la entrada al inicio del arreglo.
+ * Guarda una entrada de diagnóstico en el historial del almacenamiento local.
  */
 export async function guardarDiagnostico(
   sintomas: string,
@@ -74,8 +71,7 @@ export async function guardarDiagnostico(
 }
 
 /**
- * Obtiene el historial completo de diagnosticos almacenados localmente.
- * Retorna un arreglo vacio si no hay datos o si ocurre un error.
+ * Obtiene el historial completo de diagnósticos del almacenamiento local.
  */
 export async function obtenerHistorial(): Promise<EntradaHistorial[]> {
   try {
@@ -89,7 +85,7 @@ export async function obtenerHistorial(): Promise<EntradaHistorial[]> {
 }
 
 /**
- * Limpia por completo el historial de diagnosticos del dispositivo.
+ * Elimina por completo el historial de diagnósticos del almacenamiento local.
  */
 export async function limpiarHistorial(): Promise<void> {
   try {
@@ -100,7 +96,7 @@ export async function limpiarHistorial(): Promise<void> {
 }
 
 /**
- * Guarda el perfil del vehiculo del usuario en almacenamiento local.
+ * Guarda los datos del perfil del vehículo en el almacenamiento local.
  */
 export async function guardarPerfilVehiculo(perfil: PerfilVehiculo): Promise<void> {
   try {
@@ -111,8 +107,7 @@ export async function guardarPerfilVehiculo(perfil: PerfilVehiculo): Promise<voi
 }
 
 /**
- * Obtiene el perfil del vehiculo guardado localmente.
- * Retorna valores por defecto si no hay perfil guardado.
+ * Obtiene el perfil del vehículo del almacenamiento local.
  */
 export async function obtenerPerfilVehiculo(): Promise<PerfilVehiculo> {
   try {

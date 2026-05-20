@@ -1,8 +1,5 @@
 /**
- * useModoMoto — detección de accidentes en Modo Moto.
- * Comportamiento controlado por `MODO_GYRO_HABILITADO` en `constants/sensors.ts`:
- *   - false (default): solo acelerómetro con umbral bajo (testing/QA).
- *   - true: doble condición acelerómetro + giroscopio (producción).
+ * Hook para la detección de accidentes en Modo Moto utilizando sensores de movimiento.
  */
 import { useEffect, useRef, useState } from 'react';
 import { Linking, Platform, Vibration } from 'react-native';

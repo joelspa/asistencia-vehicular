@@ -1,7 +1,5 @@
 /**
- * errorMessages.ts - Mensajes de error centralizados y legibles.
- * Principio: Separar mensajes de negocio de lógica técnica.
- * Facilita cambios de copy sin tocar el código.
+ * Mensajes de error centralizados para la aplicación.
  */
 
 export const ERROR_MESSAGES = {
@@ -25,8 +23,7 @@ export const ERROR_MESSAGES = {
 } as const;
 
 /**
- * Retorna un mensaje de error amigable según el tipo de error.
- * Mapea errores técnicos a mensajes comprensibles para el usuario.
+ * Retorna un mensaje de error comprensible para el usuario según el tipo de error.
  */
 export function getUserFriendlyErrorMessage(error: unknown): string {
   if (error instanceof Error) {

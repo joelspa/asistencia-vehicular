@@ -35,6 +35,9 @@ const FILTER_OPTIONS: Array<{ label: string; value: FilterType }> = [
   { label: 'Leve', value: 'leve' },
 ];
 
+/**
+ * Agrupa y cuenta los elementos del historial por su nivel de urgencia.
+ */
 function countByUrgency(entries: EntradaHistorial[]): Record<UrgencyLevel, number> {
   return {
     critica:  entries.filter((e) => e.diagnostico.urgency_level === 'critica').length,
@@ -43,15 +46,24 @@ function countByUrgency(entries: EntradaHistorial[]): Record<UrgencyLevel, numbe
   };
 }
 
+/**
+ * Filtra los elementos del historial según el nivel de urgencia especificado.
+ */
 function filterEntries(entries: EntradaHistorial[], filter: FilterType): EntradaHistorial[] {
   if (filter === 'todo') return entries;
   return entries.filter((e) => e.diagnostico.urgency_level === filter);
 }
 
+/**
+ * Formatea el texto que indica la cantidad de causas identificadas.
+ */
 function formatCausaLabel(count: number): string {
   return `${count} causa${count !== 1 ? 's' : ''} identificada${count !== 1 ? 's' : ''}`;
 }
 
+/**
+ * Componente que renderiza las tarjetas de estadísticas con la cantidad de diagnósticos por nivel.
+ */
 function StatsRow({ counts }: { counts: Record<UrgencyLevel, number> }) {
   const colors = useColors();
   const configs = [
@@ -71,6 +83,9 @@ function StatsRow({ counts }: { counts: Record<UrgencyLevel, number> }) {
   );
 }
 
+/**
+ * Componente que renderiza la barra de filtros en forma de pastillas.
+ */
 function FilterBar({ activeFilter, onChange }: { activeFilter: FilterType; onChange: (f: FilterType) => void }) {
   const colors = useColors();
   return (
@@ -88,6 +103,9 @@ function FilterBar({ activeFilter, onChange }: { activeFilter: FilterType; onCha
   );
 }
 
+/**
+ * Componente que se muestra cuando no hay elementos en el historial para el filtro activo.
+ */
 function EmptyState({ activeFilter, onNavigateToDiagnosis }: {
   activeFilter: FilterType;
   onNavigateToDiagnosis: () => void;
@@ -121,6 +139,9 @@ function EmptyState({ activeFilter, onNavigateToDiagnosis }: {
   );
 }
 
+/**
+ * Componente que muestra una tarjeta con el resumen de un diagnóstico individual.
+ */
 function DiagnosticCard({ entry, onPress }: { entry: EntradaHistorial; onPress: () => void }) {
   const colors = useColors();
   const level = entry.diagnostico.urgency_level as UrgencyLevel;
@@ -164,6 +185,9 @@ function DiagnosticCard({ entry, onPress }: { entry: EntradaHistorial; onPress: 
   );
 }
 
+/**
+ * Pantalla principal del historial que gestiona la visualización, filtros y eliminación de diagnósticos.
+ */
 export default function HistoryScreen() {
   const colors = useColors();
   const navigation = useNavigation<HistoryNavigation>();

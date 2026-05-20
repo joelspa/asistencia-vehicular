@@ -1,4 +1,6 @@
-/** Pantalla intermedia: análisis mientras se obtiene el diagnóstico. Muestra error si la IA no está disponible. */
+/**
+ * Pantalla de transición que muestra el progreso del análisis de síntomas mediante IA.
+ */
 import React, { useEffect, useState, useRef, useMemo } from 'react';
 import { View, Text, StyleSheet, Animated, TouchableOpacity } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';

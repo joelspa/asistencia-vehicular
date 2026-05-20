@@ -62,6 +62,9 @@ const DARK_COLORS: Record<CategoryKey, string> = {
   suspension:  '#38BDF8',
 };
 
+/**
+ * Retorna la configuración completa de categorías de taller adaptada al tema visual activo.
+ */
 export function getCategoryConfig(isDark: boolean): Record<CategoryKey, CategoryEntry> {
   const palette = isDark ? DARK_COLORS : LIGHT_COLORS;
   const result = {} as Record<CategoryKey, CategoryEntry>;
@@ -71,6 +74,9 @@ export function getCategoryConfig(isDark: boolean): Record<CategoryKey, Category
   return result;
 }
 
+/**
+ * Identifica la clave de categoría correspondiente a partir del texto de una especialidad.
+ */
 export function getCategoryKey(especialidad: string): CategoryKey {
   const e = (especialidad || '').toLowerCase();
   if (e.includes('moto') || e.includes('motocicleta')) return 'moto';

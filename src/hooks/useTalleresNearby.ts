@@ -1,12 +1,5 @@
 /**
- * useTalleresNearby — obtiene la ubicación del usuario y la lista de talleres
- * cercanos desde el backend, con fallback a mockTalleres si falla.
- *
- * Encapsula:
- *   - permiso y obtención de coordenadas (expo-location)
- *   - fetch al backend `/talleres?lat=&lng=`
- *   - fallback a mock data si el backend responde vacío o falla
- *   - normalización al formato de display
+ * Hook para obtener la ubicación del usuario y buscar talleres mecánicos cercanos.
  */
 import { useEffect, useState } from 'react';
 import * as Location from 'expo-location';
@@ -43,6 +36,9 @@ interface UseTalleresNearbyState {
     rawTalleres: TallerParaMapa[];
 }
 
+/**
+ * Normaliza los datos de un taller del backend al formato requerido por la interfaz.
+ */
 function toDisplay(t: TallerBackend): TallerDisplay {
     return {
         id: String(t.id),
@@ -54,6 +50,9 @@ function toDisplay(t: TallerBackend): TallerDisplay {
     };
 }
 
+/**
+ * Adapta los datos de un taller al formato crudo requerido por el mapa.
+ */
 function toRaw(t: TallerBackend): TallerParaMapa {
     return {
         nombre: t.nombre,

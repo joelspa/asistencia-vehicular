@@ -1,7 +1,5 @@
 /**
- * SegmentedControl — selector horizontal de opciones mutuamente excluyentes.
- * Usado en SettingsScreen para Combustible y Tema; reutilizable para cualquier
- * elección de 2-4 opciones donde se necesita ver todas a la vez.
+ * Componente que representa un selector horizontal para opciones mutuamente excluyentes.
  */
 import React, { useMemo } from 'react';
 import { View, Text, TouchableOpacity, StyleSheet } from 'react-native';

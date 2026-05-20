@@ -1,7 +1,5 @@
 /**
- * SectionLabel.tsx - Etiqueta de seccion en mayusculas.
- * Se usa como titulo de secciones dentro de tarjetas y listas.
- * Renderiza texto en mayusculas con espaciado de letras.
+ * Componente que representa una etiqueta de sección estilizada en mayúsculas.
  */
 import React from 'react';
 import { Text, StyleSheet } from 'react-native';
@@ -13,8 +11,7 @@ interface SectionLabelProps {
 }
 
 /**
- * Renderiza un texto de etiqueta de seccion estilizado en mayusculas.
- * Acepta un color personalizado opcional para variaciones tematicas.
+ * Renderiza un texto en mayúsculas con espaciado estilizado para títulos secundarios.
  */
 export default function SectionLabel({ children, color }: SectionLabelProps) {
   const colors = useColors();

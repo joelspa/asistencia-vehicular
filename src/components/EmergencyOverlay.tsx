@@ -10,6 +10,9 @@ interface Props {
     onCancel: () => void;
 }
 
+/**
+ * Componente que muestra una pantalla superpuesta de emergencia con cuenta regresiva cuando se detecta un posible accidente.
+ */
 export function EmergencyOverlay({ visible, countdown, onCancel }: Props) {
     const colors = useColors();
     const pulse = useRef(new Animated.Value(1)).current;

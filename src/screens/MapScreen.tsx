@@ -1,4 +1,6 @@
-/** Mapa Leaflet con talleres cercanos, filtros por categoría y panel inferior arrastrable. */
+/**
+ * Pantalla de mapa que muestra talleres mecánicos cercanos clasificados por especialidad con un panel interactivo.
+ */
 import React, { useEffect, useRef, useState, useMemo } from 'react';
 import {
   View, Text, StyleSheet, ActivityIndicator, Dimensions,

@@ -1,7 +1,5 @@
 /**
- * CauseRow.tsx - Fila de causa probable en el resultado de diagnostico.
- * Muestra el nombre de la causa, una barra de probabilidad proporcional
- * y el porcentaje numerico.
+ * Componente que representa una causa probable, mostrando su probabilidad visual y numérica.
  */
 import React, { useMemo } from 'react';
 import { View, Text, StyleSheet } from 'react-native';
@@ -14,8 +12,7 @@ interface CauseRowProps {
 }
 
 /**
- * Renderiza una fila con el nombre de la causa, barra visual y porcentaje.
- * El color de la barra se pasa como prop para diferenciar causas.
+ * Renderiza una fila con la causa, barra de progreso y porcentaje de probabilidad.
  */
 export default function CauseRow({ title, percentage, color }: CauseRowProps) {
   const colors = useColors();

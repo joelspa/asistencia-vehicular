@@ -1,6 +1,5 @@
 /**
- * App.tsx - Componente raiz de MotorSense.
- * Navegación: tab bar inferior con 4 pestanas + pila para pantallas modales.
+ * Componente raíz de la aplicación MotorSense.
  */
 import React from 'react';
 import { NavigationContainer } from '@react-navigation/native';
@@ -32,6 +31,9 @@ const TAB_ICONS: Record<string, typeof Sparkles> = {
   Configuracion: Car,
 };
 
+/**
+ * Componente que renderiza el ícono y el indicador activo de una pestaña de navegación.
+ */
 function TabIcon({ name, focused }: { name: string; focused: boolean }) {
   const colors = useColors();
   const IconComp = TAB_ICONS[name] ?? Sparkles;
@@ -47,6 +49,9 @@ function TabIcon({ name, focused }: { name: string; focused: boolean }) {
   );
 }
 
+/**
+ * Componente que define la navegación por pestañas inferiores de la aplicación.
+ */
 function MainTabs() {
   const colors = useColors();
   const insets = useSafeAreaInsets();
@@ -77,6 +82,9 @@ function MainTabs() {
   );
 }
 
+/**
+ * Componente raíz de la aplicación que envuelve los proveedores de contexto y la pila de navegación.
+ */
 export default function App() {
   return (
     <GestureHandlerRootView style={{ flex: 1 }}>

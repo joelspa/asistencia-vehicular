@@ -1,4 +1,6 @@
-/** Pantalla de perfil del vehículo y configuración de la app. */
+/**
+ * Pantalla de configuración que permite gestionar el perfil del vehículo, la apariencia de la app, el motor de IA y el Modo Moto.
+ */
 import React, { useState, useEffect, useRef, useCallback, useMemo } from 'react';
 import {
   View, Text, ScrollView, TouchableOpacity, TextInput, StyleSheet,
@@ -20,6 +22,9 @@ const FUEL_OPTIONS = ['Gasolina', 'Diesel', 'Gas'];
 
 type VehicleKey = 'marca' | 'modelo' | 'anio';
 
+/**
+ * Valida si un valor del perfil de vehículo está definido y no es nulo.
+ */
 const isDefined = (v: string | undefined) => v && v !== UNDEFINED_FIELD;
 
 const THEME_OPTIONS: { label: string; value: ThemePreference; Icon: typeof Sun }[] = [
@@ -28,6 +33,9 @@ const THEME_OPTIONS: { label: string; value: ThemePreference; Icon: typeof Sun }
   { label: 'Oscuro', value: 'dark', Icon: Moon },
 ];
 
+/**
+ * Pantalla de configuración que permite gestionar el perfil del vehículo, la apariencia de la app, el motor de IA y el Modo Moto.
+ */
 export default function SettingsScreen() {
   const { colors, isDark, preference, setPreference } = useTheme();
   const { phase, activate, deactivate, contacto, saveContacto } = useModoMotoContext();

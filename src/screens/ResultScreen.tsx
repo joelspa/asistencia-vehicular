@@ -1,4 +1,6 @@
-/** Pantalla de resultado: urgencia, causas probables, razonamiento y talleres sugeridos. */
+/**
+ * Pantalla de resultados que presenta detalladamente el nivel de urgencia, las causas probables y las especialidades recomendadas.
+ */
 import React, { useState, useMemo } from 'react';
 import {
   View, Text, ScrollView, TouchableOpacity, StyleSheet, StatusBar,
