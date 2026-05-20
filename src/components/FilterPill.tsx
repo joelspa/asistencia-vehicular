@@ -5,7 +5,7 @@
  */
 import React, { useMemo } from 'react';
 import { TouchableOpacity, View, Text, StyleSheet } from 'react-native';
-import { useColors } from '../context/ThemeContext';
+import { useTheme } from '../context/ThemeContext';
 
 interface FilterPillProps {
   label: string;
@@ -19,7 +19,7 @@ interface FilterPillProps {
  * Incluye un punto de color opcional para identificar visualmente la categoria.
  */
 export default function FilterPill({ label, active, dotColor, onPress }: FilterPillProps) {
-  const colors = useColors();
+  const { colors, isDark } = useTheme();
 
   const styles = useMemo(() => StyleSheet.create({
     pill: {
@@ -47,10 +47,10 @@ export default function FilterPill({ label, active, dotColor, onPress }: FilterP
       color: colors.secondaryText,
     },
     textActive: {
-      color: '#FFFFFF',
-      fontWeight: '500',
+      color: isDark ? colors.appBackground : '#FFFFFF',
+      fontWeight: '700',
     },
-  }), [colors]);
+  }), [colors, isDark]);
 
   return (
     <TouchableOpacity

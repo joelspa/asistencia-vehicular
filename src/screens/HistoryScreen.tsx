@@ -1,17 +1,17 @@
-import React, { useCallback, useState } from 'react';
-import { ScrollView, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
+import React, { useCallback, useState, useRef, useEffect } from 'react';
+import { ScrollView, StyleSheet, Text, TouchableOpacity, View, Alert } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useFocusEffect, useNavigation, CompositeNavigationProp } from '@react-navigation/native';
 import { NativeStackNavigationProp } from '@react-navigation/native-stack';
 import { BottomTabNavigationProp } from '@react-navigation/bottom-tabs';
 import {
-  AlertCircle, AlertTriangle, ChevronRight, FolderOpen, Info, Sparkles,
+  AlertCircle, AlertTriangle, ChevronRight, FolderOpen, Info, Sparkles, Trash2,
 } from 'lucide-react-native';
 
 import { RootStackParamList, TabParamList } from '../types/navigation';
 import { useColors } from '../context/ThemeContext';
 import FilterPill from '../components/FilterPill';
-import { EntradaHistorial, obtenerHistorial } from '../services/storage';
+import { EntradaHistorial, obtenerHistorial, limpiarHistorial } from '../services/storage';
 import { UrgencyLevel, getUrgencyConfig } from '../constants/urgency';
 import { formatearFechaRelativa } from '../utils/dateFormatter';
 
@@ -169,6 +169,49 @@ export default function HistoryScreen() {
   const navigation = useNavigation<HistoryNavigation>();
   const [activeFilter, setActiveFilter] = useState<FilterType>('todo');
   const [historial, setHistorial] = useState<EntradaHistorial[]>([]);
+  const [undoActive, setUndoActive] = useState(false);
+  const [undoCountdown, setUndoCountdown] = useState(10);
+
+  const originalHistorialRef = useRef<EntradaHistorial[]>([]);
+  const undoIntervalRef = useRef<NodeJS.Timeout | null>(null);
+  const undoActiveRef = useRef(false);
+
+  // Sincronizar el valor de undoActive con el ref
+  useEffect(() => {
+    undoActiveRef.current = undoActive;
+  }, [undoActive]);
+
+  // Intervalo de cuenta regresiva
+  useEffect(() => {
+    if (undoActive) {
+      undoIntervalRef.current = setInterval(() => {
+        setUndoCountdown((prev) => {
+          if (prev <= 1) {
+            if (undoIntervalRef.current) clearInterval(undoIntervalRef.current);
+            limpiarHistorial();
+            setUndoActive(false);
+            return 0;
+          }
+          return prev - 1;
+        });
+      }, 1000);
+    }
+
+    return () => {
+      if (undoIntervalRef.current) {
+        clearInterval(undoIntervalRef.current);
+      }
+    };
+  }, [undoActive]);
+
+  // Si sale de la pantalla antes de expirar el tiempo, confirma el borrado real de inmediato
+  useEffect(() => {
+    return () => {
+      if (undoActiveRef.current) {
+        limpiarHistorial();
+      }
+    };
+  }, []);
 
   useFocusEffect(
     useCallback(() => { obtenerHistorial().then(setHistorial); }, [])
@@ -181,10 +224,46 @@ export default function HistoryScreen() {
   const openDetail = (entry: EntradaHistorial) =>
     navigation.navigate('Resultado', { diagnostico: entry.diagnostico });
 
+  const handleLimpiarHistorial = () => {
+    Alert.alert(
+      'Limpiar historial',
+      '¿Estás seguro de que querés borrar todos los diagnósticos de tu historial? Tendrás 10 segundos para deshacer esta acción.',
+      [
+        { text: 'Cancelar', style: 'cancel' },
+        {
+          text: 'Limpiar',
+          style: 'destructive',
+          onPress: () => {
+            // Soft delete: guardamos en el ref, vaciamos el estado e iniciamos contador
+            originalHistorialRef.current = historial;
+            setHistorial([]);
+            setUndoCountdown(10);
+            setUndoActive(true);
+          },
+        },
+      ]
+    );
+  };
+
+  const handleUndo = () => {
+    if (undoIntervalRef.current) {
+      clearInterval(undoIntervalRef.current);
+    }
+    setHistorial(originalHistorialRef.current);
+    setUndoActive(false);
+  };
+
   return (
     <SafeAreaView style={[sl.screen, { backgroundColor: colors.appBackground }]} edges={['top']}>
       <View style={sl.header}>
-        <Text style={[sl.title, { color: colors.primaryText }]}>Mi historial</Text>
+        <View style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' }}>
+          <Text style={[sl.title, { color: colors.primaryText }]}>Mi historial</Text>
+          {historial.length > 0 && (
+            <TouchableOpacity onPress={handleLimpiarHistorial} style={sl.clearBtn} activeOpacity={0.7}>
+              <Trash2 color={colors.critRed} size={20} strokeWidth={2} />
+            </TouchableOpacity>
+          )}
+        </View>
         <Text style={[sl.subtitle, { color: colors.tertiaryText }]}>
           {historial.length} consultas guardadas
         </Text>
@@ -206,6 +285,17 @@ export default function HistoryScreen() {
           ))
         )}
       </ScrollView>
+
+      {undoActive && (
+        <View style={[sl.undoBanner, { backgroundColor: colors.navy }]}>
+          <Text style={[sl.undoText, { color: '#fff' }]}>
+            Historial eliminado ({undoCountdown}s)
+          </Text>
+          <TouchableOpacity onPress={handleUndo} style={sl.undoBtn} activeOpacity={0.7}>
+            <Text style={[sl.undoBtnText, { color: colors.brand }]}>DESHACER</Text>
+          </TouchableOpacity>
+        </View>
+      )}
     </SafeAreaView>
   );
 }
@@ -215,6 +305,7 @@ const sl = StyleSheet.create({
   scroll:       { flex: 1, paddingHorizontal: 16 },
   scrollContent:{ paddingTop: 4, paddingBottom: 32, gap: 12 },
   header:       { paddingHorizontal: 24, paddingTop: 8, paddingBottom: 4 },
+  clearBtn:     { padding: 8, marginRight: -8 },
   title:        { fontSize: 26, fontWeight: '800', letterSpacing: -0.4 },
   subtitle:     { fontSize: 13, marginTop: 2 },
 
@@ -253,4 +344,38 @@ const sl = StyleSheet.create({
   causasCount:  { fontSize: 11.5, fontWeight: '600' },
   detailRow:    { flexDirection: 'row', alignItems: 'center', gap: 4 },
   detailBtn:    { fontSize: 12, fontWeight: '700' },
+
+  undoBanner: {
+    position: 'absolute',
+    bottom: 24,
+    left: 20,
+    right: 20,
+    borderRadius: 16,
+    paddingHorizontal: 16,
+    paddingVertical: 14,
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    elevation: 8,
+    shadowColor: '#000',
+    shadowOffset: { width: 0, height: 4 },
+    shadowOpacity: 0.15,
+    shadowRadius: 10,
+    zIndex: 999,
+  },
+  undoText: {
+    fontSize: 13.5,
+    fontWeight: '600',
+  },
+  undoBtn: {
+    paddingVertical: 6,
+    paddingHorizontal: 12,
+    borderRadius: 8,
+    backgroundColor: 'rgba(255, 255, 255, 0.08)',
+  },
+  undoBtnText: {
+    fontSize: 13,
+    fontWeight: '800',
+    letterSpacing: 0.3,
+  },
 });

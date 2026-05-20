@@ -139,19 +139,13 @@ export default function SettingsScreen() {
     loadingText:      { fontSize: 16, color: colors.primaryText },
 
     motoCard:         { backgroundColor: colors.cardBackground, borderRadius: 16, padding: 16, flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', borderWidth: 1.5, borderColor: colors.borderColor, shadowColor: '#000', shadowOpacity: 0.04, shadowRadius: 6, elevation: 2, shadowOffset: { width: 0, height: 2 } },
-    motoCardActive:   { backgroundColor: colors.motoPurple, borderColor: colors.motoPurple },
     motoCardLeft:     { flexDirection: 'row', alignItems: 'center', gap: 12, flex: 1 },
     motoIconWrap:     { width: 44, height: 44, borderRadius: 12, backgroundColor: colors.purpleSurface, alignItems: 'center', justifyContent: 'center' },
-    motoIconWrapActive: { backgroundColor: 'rgba(255,255,255,0.18)' },
     motoTextWrap:     { flex: 1 },
     motoTitle:        { fontSize: 15, fontWeight: '700', color: colors.primaryText },
-    motoTitleActive:  { color: '#fff' },
     motoSub:          { fontSize: 12, color: colors.tertiaryText, marginTop: 2 },
-    motoSubActive:    { color: 'rgba(255,255,255,0.75)' },
     motoToggle:       { width: 48, height: 28, borderRadius: 14, backgroundColor: colors.surface2, justifyContent: 'center', paddingHorizontal: 3 },
-    motoToggleActive: { backgroundColor: 'rgba(255,255,255,0.3)' },
     motoToggleDot:    { width: 22, height: 22, borderRadius: 11, backgroundColor: colors.tertiaryText },
-    motoToggleDotActive: { backgroundColor: '#fff', alignSelf: 'flex-end' },
 
     contactRow:    { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', paddingHorizontal: 16, minHeight: 56, paddingVertical: 4 },
     contactoValue: { fontSize: 13, fontWeight: '700', color: colors.motoPurple },
@@ -323,27 +317,27 @@ export default function SettingsScreen() {
           </View>
 
           <TouchableOpacity
-            style={[s.motoCard, phase === 'monitoring' && s.motoCardActive]}
+            style={[s.motoCard, phase === 'monitoring' && { backgroundColor: colors.motoPurple, borderColor: colors.motoPurple }]}
             activeOpacity={0.88}
             onPress={phase === 'idle' ? activate : deactivate}
           >
             <View style={s.motoCardLeft}>
-              <View style={[s.motoIconWrap, phase === 'monitoring' && s.motoIconWrapActive]}>
-                <Shield color={phase === 'monitoring' ? '#fff' : colors.motoPurple} size={22} strokeWidth={2} />
+              <View style={[s.motoIconWrap, phase === 'monitoring' && { backgroundColor: isDark ? 'rgba(12, 21, 37, 0.08)' : 'rgba(255, 255, 255, 0.18)' }]}>
+                <Shield color={phase === 'monitoring' ? (isDark ? '#0C1525' : '#fff') : colors.motoPurple} size={22} strokeWidth={2} />
               </View>
               <View style={s.motoTextWrap}>
-                <Text style={[s.motoTitle, phase === 'monitoring' && s.motoTitleActive]}>
+                <Text style={[s.motoTitle, phase === 'monitoring' && { color: isDark ? '#0C1525' : '#fff' }]}>
                   {phase === 'monitoring' ? 'Monitoreando...' : 'Activar Modo Moto'}
                 </Text>
-                <Text style={[s.motoSub, phase === 'monitoring' && s.motoSubActive]}>
+                <Text style={[s.motoSub, phase === 'monitoring' && { color: isDark ? 'rgba(12, 21, 37, 0.75)' : 'rgba(255, 255, 255, 0.75)' }]}>
                   {phase === 'monitoring'
                     ? 'Detectando impactos y caídas'
                     : 'Detección automática de accidentes'}
                 </Text>
               </View>
             </View>
-            <View style={[s.motoToggle, phase === 'monitoring' && s.motoToggleActive]}>
-              <View style={[s.motoToggleDot, phase === 'monitoring' && s.motoToggleDotActive]} />
+            <View style={[s.motoToggle, phase === 'monitoring' && { backgroundColor: isDark ? 'rgba(12, 21, 37, 0.15)' : 'rgba(255, 255, 255, 0.3)' }]}>
+              <View style={[s.motoToggleDot, phase === 'monitoring' && { backgroundColor: isDark ? '#0C1525' : '#fff', alignSelf: 'flex-end' }]} />
             </View>
           </TouchableOpacity>
 

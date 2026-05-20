@@ -89,6 +89,17 @@ export async function obtenerHistorial(): Promise<EntradaHistorial[]> {
 }
 
 /**
+ * Limpia por completo el historial de diagnosticos del dispositivo.
+ */
+export async function limpiarHistorial(): Promise<void> {
+  try {
+    await AsyncStorage.removeItem(KEYS.HISTORIAL);
+  } catch (error) {
+    console.error('Error al limpiar el historial:', error);
+  }
+}
+
+/**
  * Guarda el perfil del vehiculo del usuario en almacenamiento local.
  */
 export async function guardarPerfilVehiculo(perfil: PerfilVehiculo): Promise<void> {

@@ -11,7 +11,7 @@ import Animated, {
 import { Gesture, GestureDetector } from 'react-native-gesture-handler';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { WebView } from 'react-native-webview';
-import { ChevronUp } from 'lucide-react-native';
+import { ChevronUp, ChevronDown } from 'lucide-react-native';
 import { useRoute, RouteProp } from '@react-navigation/native';
 import { useTheme } from '../context/ThemeContext';
 import { TabParamList } from '../types/navigation';
@@ -154,8 +154,8 @@ export default function MapScreen() {
       shadowOpacity: isDark ? 0.4 : 0.12,
       shadowRadius: 20,
     },
-    handleArea: { alignItems: 'center', paddingTop: 10, paddingBottom: 6 },
-    dragHandle: { width: 40, height: 4, backgroundColor: colors.borderColor, borderRadius: 2 },
+    handleArea: { alignItems: 'center', paddingTop: 16, paddingBottom: 18, alignSelf: 'stretch' },
+    dragHandle: { width: 50, height: 5, backgroundColor: colors.borderColor, borderRadius: 2.5 },
 
     // Filtros
     filterScroll: { maxHeight: 44 },
@@ -240,13 +240,14 @@ export default function MapScreen() {
               onPress={() => handleFilter(null)}
               activeOpacity={0.8}
             >
-              <Text style={[s.filterChipText, !activeFilter && { color: '#fff', fontWeight: '700' }]}>
+              <Text style={[s.filterChipText, !activeFilter && { color: isDark ? '#0C1525' : '#fff', fontWeight: '700' }]}>
                 Todos
               </Text>
             </TouchableOpacity>
             {availableCategories.map(cat => {
               const cfg = CATEGORY_CONFIG[cat];
               const active = activeFilter === cat;
+              const activeTextColor = isDark ? '#0C1525' : '#fff';
               return (
                 <TouchableOpacity
                   key={cat}
@@ -254,8 +255,8 @@ export default function MapScreen() {
                   onPress={() => handleFilter(active ? null : cat)}
                   activeOpacity={0.8}
                 >
-                  <cfg.Icon color={active ? '#fff' : cfg.color} size={12} strokeWidth={2.5} />
-                  <Text style={[s.filterChipText, active && { color: '#fff', fontWeight: '700' }]}>
+                  <cfg.Icon color={active ? activeTextColor : cfg.color} size={12} strokeWidth={2.5} />
+                  <Text style={[s.filterChipText, active && { color: activeTextColor, fontWeight: '700' }]}>
                     {cfg.label}
                   </Text>
                 </TouchableOpacity>
@@ -278,11 +279,11 @@ export default function MapScreen() {
             onPress={sheetExpanded ? collapseSheet : expandSheet}
             activeOpacity={0.7}
           >
-            <ChevronUp
-              color={colors.tertiaryText}
-              size={18}
-              style={{ transform: [{ rotate: sheetExpanded ? '180deg' : '0deg' }] }}
-            />
+            {sheetExpanded ? (
+              <ChevronDown color={colors.tertiaryText} size={18} strokeWidth={2.2} />
+            ) : (
+              <ChevronUp color={colors.tertiaryText} size={18} strokeWidth={2.2} />
+            )}
           </TouchableOpacity>
         </View>
 

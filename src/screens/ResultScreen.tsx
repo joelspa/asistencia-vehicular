@@ -10,7 +10,7 @@ import {
   ArrowRight, Info, ChevronDown, ChevronUp, RefreshCcw, MapPin, AlertTriangle, MessageSquare, Plus,
 } from 'lucide-react-native';
 import { RootStackParamList } from '../types/navigation';
-import { useColors } from '../context/ThemeContext';
+import { useTheme, useColors } from '../context/ThemeContext';
 import SectionLabel from '../components/SectionLabel';
 import CauseRow from '../components/CauseRow';
 import { HeroUrgency } from '../components/HeroUrgency';
@@ -20,7 +20,7 @@ import { UNDEFINED_VEHICLE_LABEL } from '../services/storage';
 type ResultRoute = RouteProp<RootStackParamList, 'Resultado'>;
 
 export default function ResultScreen() {
-  const colors = useColors();
+  const { colors, isDark } = useTheme();
   const insets = useSafeAreaInsets();
   const navigation = useNavigation<NativeStackNavigationProp<RootStackParamList>>();
   const route = useRoute<ResultRoute>();
@@ -41,8 +41,8 @@ export default function ResultScreen() {
 
   return (
     <View style={s.screen}>
-      {/* hero siempre tiene fondo saturado de urgencia → light-content seguro en ambos temas */}
-      <StatusBar barStyle="light-content" backgroundColor={heroBg} />
+      {/* En modo oscuro, el fondo del hero es de colores claros (pastel), por lo que usamos dark-content para el contraste */}
+      <StatusBar barStyle={isDark ? 'dark-content' : 'light-content'} backgroundColor={heroBg} />
 
       <HeroUrgency
         level={diagnostico.urgency_level}
@@ -143,7 +143,7 @@ export default function ResultScreen() {
         {/* Acción recomendada — banner ámbar */}
         <View style={s.actionBanner}>
           <View style={s.actionIcon}>
-            <AlertTriangle color="#fff" size={20} strokeWidth={2.2} />
+            <AlertTriangle color={isDark ? '#0C1525' : '#fff'} size={20} strokeWidth={2.2} />
           </View>
           <View style={s.actionContent}>
             <Text style={s.actionTitle}>Acción recomendada</Text>
