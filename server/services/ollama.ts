@@ -3,7 +3,7 @@
  * Responsabilidad única: enviar el prompt y normalizar la respuesta.
  */
 
-const OLLAMA_URL = 'http://127.0.0.1:11434/api/chat';
+import { config } from '../config';
 
 export interface DiagnosticoNormalizado {
   urgency_level: 'leve' | 'moderada' | 'critica';
@@ -70,11 +70,11 @@ RESTRICCIONES ABSOLUTAS:
 - Idioma: español rioplatense`;
 
   const controller = new AbortController();
-  const timer = setTimeout(() => controller.abort(), 80_000);
+  const timer = setTimeout(() => controller.abort(), config.ollamaTimeoutMs);
 
   let response: Response;
   try {
-    response = await fetch(OLLAMA_URL, {
+    response = await fetch(config.ollamaUrl, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       signal: controller.signal,
